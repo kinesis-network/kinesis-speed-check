@@ -1,0 +1,5 @@
+# What the build writes.
+*.tar
+*.tar.gz
+*.checksum
+__pycache__/
