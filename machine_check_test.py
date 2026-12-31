@@ -77,6 +77,7 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(
             [line["part"] for line in lines(measured, "--no-card", "--no-line")], ["processor", "disk", "done"]
         )
+        self.assertEqual({line.get("run") for line in lines(measured, "--no-card", "--run", "7f3a")}, {"7f3a"})
 
 
 if __name__ == "__main__":

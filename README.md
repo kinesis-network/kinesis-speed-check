@@ -22,6 +22,7 @@ on the machine finds the container by it.
 |---|---|
 | `--no-card` | Leaves out the graphics card (`idle` and `gpu`). |
 | `--no-line` | Leaves out the internet line (`line`). |
+| `--run ID` | Puts `"run": "ID"` in every line. The log of one machine can hold the lines of earlier runs. |
 
 **Output:** one JSON object a line for each part, printed as soon as it is
 known, in this order. **A field may be added, never renamed.**
