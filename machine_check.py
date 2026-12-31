@@ -10,7 +10,7 @@ lines: a field may be added, never renamed. A part that a person is told about h
 Each part runs in a process of its own with a time limit: a driver or a disk that hangs costs that part's result, not the
 check.
 
-usage: machine_check.py [--no-card] [--no-line]
+usage: machine_check.py [--no-card] [--no-line] [--run ID]
 """
 
 import contextlib
@@ -535,6 +535,8 @@ def main(args):
     left_out = {"idle", "gpu"} if "--no-card" in args else set()
     if "--no-line" in args:
         left_out.add("line")
+    # Who started it tells this run's lines from an earlier run's by it.
+    run = {"run": args[args.index("--run") + 1]} if "--run" in args else {}
     before = {}
     for name, (_, limit) in PARTS.items():
         if name in left_out:
@@ -549,8 +551,8 @@ def main(args):
             before = result
         if name in VERDICTS:
             result = {"verdict": VERDICTS[name](result, before), **result}
-        print(json.dumps({"part": name, **result, "seconds": round(time.perf_counter() - begun, 1)}), flush=True)
-    print(json.dumps({"part": "done"}), flush=True)
+        print(json.dumps({"part": name, **run, **result, "seconds": round(time.perf_counter() - begun, 1)}), flush=True)
+    print(json.dumps({"part": "done", **run}), flush=True)
 
 
 if __name__ == "__main__":
